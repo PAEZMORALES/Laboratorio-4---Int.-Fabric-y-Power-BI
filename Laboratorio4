@@ -1,0 +1,1299 @@
+# Introduction to Microsoft Azure Data Analytics in Azure
+
+**Duración:** 2 h 8 min  
+**Tipo:** Learning Path  
+**Módulos:** 3
+
+## Información general
+
+### Nivel
+- Beginner
+
+### Productos
+- Azure
+- Microsoft Fabric
+- Power BI
+- Azure Databricks
+- Azure Data Factory
+- Azure Storage
+- Azure Event Hubs
+
+### Roles
+- Data Analyst
+- Data Engineer
+- Database Administrator
+- Solution Architect
+- Student
+
+### Tema
+- Data Analytics
+
+## Descripción
+
+The phenomenal growth in data in recent years is fueling digital transformation of businesses and other organizations by empowering fast and informed decision making through data analytics.
+
+Microsoft Azure provides multiple services that you can combine to build large-scale analytics solutions that leverage the latest technologies and techniques for data ingestion, storage, modeling, and visualization.
+
+This learning path helps you prepare for the Azure Data Fundamentals certification.
+
+## Prerrequisitos
+
+Before starting this learning path, you should have a fundamental understanding of core data concepts, relational data, and non-relational data.
+## Introducción a las plataformas de análisis en Azure
+
+Antes de explorar cómo se construyen las soluciones de análisis a gran escala, es importante conocer las dos principales plataformas de análisis de Azure que se utilizarán a lo largo de este módulo.
+
+### Microsoft Fabric
+
+**Microsoft Fabric** es la plataforma unificada de análisis **Software as a Service (SaaS)** de Microsoft. Reúne en un único entorno:
+
+- Ingeniería de datos (Data Engineering)
+- Almacenamiento de datos (Data Warehousing)
+- Análisis en tiempo real (Real-Time Analytics)
+- Ciencia de datos (Data Science)
+- Power BI
+
+Todo ello funciona dentro de un único espacio de trabajo basado en navegador y sobre una capa de almacenamiento compartida llamada **OneLake**.
+
+Con Microsoft Fabric **no es necesario administrar servidores ni clústeres**. Solo se crean espacios de trabajo (*workspaces*) y elementos (*items*), mientras que Microsoft se encarga de toda la infraestructura.
+
+### Azure Databricks
+
+**Azure Databricks** es una plataforma de análisis en la nube basada en **Apache Spark**, optimizada para:
+
+- Ingeniería de datos a gran escala
+- Ciencia de datos
+- Análisis SQL
+
+Utiliza **Delta Lake**, un formato de almacenamiento de código abierto que añade capacidades como:
+
+- Transacciones ACID
+- Validación y control de esquemas (*Schema Enforcement*)
+- Versionado de datos (*Time Travel*)
+
+Estas características se implementan sobre archivos **Parquet**, proporcionando la confiabilidad de una arquitectura **Lakehouse**.
+
+Azure Databricks se ejecuta como un servicio administrado dentro de una suscripción de Azure y es una opción habitual para equipos que necesitan trabajar con Spark mediante código y notebooks.
+
+---
+
+# Análisis de datos a gran escala (Large-Scale Analytics)
+
+Las soluciones de análisis de datos a gran escala combinan dos enfoques principales:
+
+1. **Data Warehouse tradicional**, utilizado para inteligencia de negocios (Business Intelligence o BI).
+2. **Big Data Analytics**, diseñado para procesar grandes volúmenes de datos en distintos formatos.
+
+## Data Warehouse tradicional
+
+En un almacén de datos convencional:
+
+- Los datos se copian desde sistemas transaccionales.
+- Se almacenan en una base de datos relacional.
+- Se organizan mediante un esquema optimizado para consultas.
+- Se crean modelos multidimensionales para facilitar el análisis y la generación de informes.
+
+## Big Data Analytics
+
+Las soluciones de Big Data trabajan con:
+
+- Grandes volúmenes de información.
+- Datos estructurados y no estructurados.
+- Información cargada por lotes (*batch*) o recibida en tiempo real (*streaming*).
+
+Los datos se almacenan en un **Data Lake**, desde donde motores de procesamiento distribuido como **Apache Spark** realizan las tareas de transformación y análisis.
+
+---
+
+## Arquitectura Lakehouse
+
+La combinación de:
+
+- la flexibilidad del almacenamiento en un **Data Lake**, y
+- las capacidades analíticas SQL de un **Data Warehouse**
+
+ha dado origen a una arquitectura moderna denominada **Data Lakehouse**.
+
+Esta arquitectura permite almacenar grandes cantidades de datos en formatos abiertos sin perder características propias de un almacén de datos, como:
+
+- consultas SQL eficientes;
+- confiabilidad de los datos;
+- gobernanza;
+- alto rendimiento para análisis.
+# Describe Data Warehousing Architecture
+
+**Estado:** Completed  
+**XP:** 100 XP  
+**Duración:** 3 minutos
+
+---
+
+# Arquitectura de análisis de datos a gran escala
+
+La arquitectura de una solución de **Large-Scale Data Analytics** puede variar dependiendo de la organización y de las tecnologías utilizadas. Sin embargo, la mayoría de las implementaciones comparten los siguientes componentes:
+
+1. Ingesta y procesamiento de datos.
+2. Almacenamiento analítico.
+3. Modelo de datos analítico.
+4. Visualización de datos.
+5. Analítica asistida por Inteligencia Artificial.
+
+---
+
+# 1. Ingesta y procesamiento de datos
+
+Los datos pueden provenir de diversas fuentes, como:
+
+- Bases de datos transaccionales.
+- Archivos.
+- Flujos de datos en tiempo real (*Streaming*).
+- Otras fuentes externas.
+
+Estos datos se cargan en un **Data Lake** o en un **Data Warehouse** mediante procesos de integración de datos.
+
+## ETL (Extract, Transform, Load)
+
+En un proceso **ETL**:
+
+1. Se extraen los datos.
+2. Se transforman (limpieza, filtrado y reorganización).
+3. Finalmente se cargan al almacén analítico.
+
+```text
+Origen → Extracción → Transformación → Data Warehouse
+```
+
+---
+
+## ELT (Extract, Load, Transform)
+
+En un proceso **ELT**:
+
+1. Se extraen los datos.
+2. Se cargan directamente al almacén.
+3. Después se transforman dentro del propio sistema.
+
+```text
+Origen → Extracción → Carga → Transformación
+```
+
+---
+
+### Procesamiento distribuido
+
+El procesamiento de datos suele realizarse mediante sistemas distribuidos capaces de procesar grandes volúmenes de información en paralelo utilizando múltiples nodos o clústeres.
+
+La ingesta puede realizarse de dos formas:
+
+- **Batch Processing** (procesamiento por lotes).
+- **Streaming Processing** (procesamiento en tiempo real).
+
+---
+
+# 2. Almacenamiento analítico
+
+Los principales almacenes utilizados para análisis de datos son:
+
+- **Relational Data Warehouse**
+- **Data Lake**
+- **Data Lakehouse** (o Lake Database)
+
+Cada uno está diseñado para diferentes escenarios y necesidades analíticas.
+
+---
+
+# 3. Modelo de datos analítico
+
+Aunque los científicos y analistas de datos pueden consultar directamente el almacenamiento analítico, normalmente se construyen modelos que facilitan la creación de:
+
+- Informes
+- Dashboards
+- Visualizaciones interactivas
+
+## Modelos tradicionales (Cubos OLAP)
+
+Históricamente se utilizaban **cubos multidimensionales**, donde los datos se agregaban previamente por distintas dimensiones, por ejemplo:
+
+- Ventas por región.
+- Ventas por producto.
+- Ventas por año.
+
+Estos modelos se implementaban con tecnologías como **SQL Server Analysis Services (SSAS Multidimensional)**.
+
+---
+
+## Modelo Semántico (Semantic Model)
+
+Actualmente Microsoft recomienda utilizar un **Semantic Model**, que constituye la base de **Power BI** y **Microsoft Fabric**.
+
+Un modelo semántico define:
+
+- Tablas
+- Relaciones
+- Jerarquías
+- Medidas (*Measures*)
+
+Las medidas se escriben utilizando **DAX (Data Analysis Expressions)**.
+
+A diferencia de los cubos tradicionales:
+
+- Los cálculos no se almacenan previamente.
+- Se calculan cuando el usuario ejecuta la consulta.
+
+---
+
+## Direct Lake
+
+En **Microsoft Fabric**, el modo **Direct Lake** permite que los modelos semánticos lean directamente las tablas **Delta** almacenadas en **OneLake**, sin necesidad de:
+
+- importar datos;
+- crear agregaciones;
+- programar actualizaciones.
+
+---
+
+# 4. Visualización de datos
+
+Los analistas utilizan los modelos analíticos para crear:
+
+- Informes
+- Dashboards
+- Gráficos
+- Indicadores clave de rendimiento (KPIs)
+
+Las visualizaciones ayudan a identificar:
+
+- Tendencias
+- Comparaciones
+- Métricas del negocio
+
+Los resultados pueden presentarse mediante:
+
+- Informes impresos
+- Documentos
+- Presentaciones PowerPoint
+- Dashboards web
+- Entornos interactivos
+
+Además, los usuarios de negocio pueden realizar análisis mediante herramientas de **Self-Service BI**, sin necesidad de conocimientos técnicos.
+
+---
+
+# 5. Analítica asistida por IA
+
+Las plataformas modernas incorporan capacidades de Inteligencia Artificial para facilitar el análisis mediante lenguaje natural.
+
+## Power BI
+
+La funcionalidad **Q&A** permite escribir preguntas en lenguaje natural y obtener automáticamente gráficos como respuesta.
+
+Ejemplo:
+
+> "Show total sales by country"
+
+---
+
+## Copilot en Microsoft Fabric
+
+Copilot puede:
+
+- generar medidas DAX;
+- escribir consultas SQL;
+- resumir informes;
+- explicar tendencias;
+- responder preguntas sobre los datos.
+
+Todo ello utilizando lenguaje natural.
+
+---
+
+## Genie en Azure Databricks
+
+**Genie** ofrece una experiencia similar sobre datos almacenados en **Delta Lake**.
+
+El usuario simplemente realiza preguntas en lenguaje natural y Genie:
+
+- genera el SQL;
+- ejecuta la consulta;
+- devuelve el resultado.
+
+No es necesario escribir código SQL.
+
+---
+
+# El Stack Moderno de Analítica en Azure
+
+Azure proporciona dos plataformas principales para construir soluciones de análisis de datos a gran escala:
+
+- Microsoft Fabric
+- Azure Databricks
+
+Ambas cubren toda la arquitectura analítica, aunque con enfoques distintos.
+
+---
+
+# Microsoft Fabric
+
+Microsoft Fabric integra todos los componentes de la arquitectura dentro de un único entorno SaaS.
+
+Su almacenamiento central es **OneLake**, un Data Lake compartido por todos los servicios de Fabric.
+
+Todos los componentes leen y escriben directamente sobre OneLake utilizando **Delta Lake** como formato estándar.
+
+## Componentes principales
+
+### Fabric Lakehouse
+
+Combina:
+
+- almacenamiento tipo Data Lake;
+- consultas SQL.
+
+Los datos se almacenan en formato Delta Lake y pueden consultarse mediante un **SQL Analytics Endpoint**.
+
+---
+
+### Fabric Warehouse
+
+Data Warehouse completamente administrado y compatible con SQL Server.
+
+Características:
+
+- datos estructurados;
+- fuerte control del esquema;
+- consultas analíticas de alto rendimiento.
+
+---
+
+### Fabric Data Factory
+
+Permite crear pipelines de datos mediante herramientas de bajo código (*Low-Code*).
+
+Se utiliza para:
+
+- ingesta de datos;
+- transformación;
+- movimiento entre sistemas.
+
+---
+
+### Power BI
+
+Power BI proporciona:
+
+- Dashboards
+- Informes
+- Modelos semánticos
+
+Con **Direct Lake**, Power BI consulta directamente los datos almacenados en OneLake sin necesidad de importar información.
+
+---
+
+# Azure Databricks
+
+Azure Databricks es una plataforma basada en **Apache Spark**, optimizada para:
+
+- Ingeniería de datos
+- Ciencia de datos
+- Machine Learning
+- SQL Analytics
+
+Se ejecuta como un servicio administrado dentro de Azure y utiliza **Delta Lake** como formato de almacenamiento.
+
+## Componentes principales
+
+### Databricks Lakehouse
+
+Proporciona un almacenamiento unificado basado en Delta Lake que permite ejecutar tanto:
+
+- consultas SQL;
+- modelos de Machine Learning.
+
+---
+
+### Databricks SQL
+
+Servicio SQL Serverless para consultar tablas Delta.
+
+Incluye:
+
+- historial de consultas;
+- dashboards;
+- alertas.
+
+---
+
+### Databricks Notebooks
+
+Entorno colaborativo para desarrollar código en:
+
+- Python
+- SQL
+- Scala
+- R
+
+Se utiliza para:
+
+- ingeniería de datos;
+- análisis exploratorio;
+- Machine Learning.
+
+---
+
+### Unity Catalog
+
+Sistema centralizado de gobernanza de datos e IA.
+
+Proporciona:
+
+- control de acceso granular;
+- linaje de datos;
+- catálogo de datos;
+- descubrimiento de activos.
+
+---
+
+### Genie
+
+Asistente basado en IA que permite consultar los datos utilizando lenguaje natural.
+
+Genie:
+
+1. interpreta la pregunta;
+2. genera el SQL correspondiente;
+3. ejecuta la consulta;
+4. devuelve el resultado.
+
+No requiere conocimientos de SQL por parte del usuario.
+# Explore Data Ingestion Pipelines
+
+**Estado:** Completed  
+**XP:** 100 XP  
+**Duración:** 5 minutos
+
+---
+
+# Exploración de los pipelines de ingesta de datos
+
+Ahora que conoces la arquitectura de una solución de **Data Warehousing** a gran escala, el siguiente paso es comprender cómo se incorporan los datos desde una o varias fuentes hacia un almacenamiento analítico.
+
+La ingesta de datos puede realizarse mediante distintos mecanismos dependiendo de la plataforma utilizada.
+
+---
+
+# Microsoft Fabric
+
+Microsoft Fabric ofrece múltiples formas de incorporar datos a **OneLake**, desde procesos ETL tradicionales hasta integración en tiempo real y acceso a datos sin necesidad de copiarlos.
+
+---
+
+# Fabric Data Factory
+
+**Fabric Data Factory** es la herramienta recomendada para crear procesos de ingesta basados en **pipelines**.
+
+Dispone de dos componentes principales:
+
+- **Pipelines**
+- **Dataflows Gen2**
+
+---
+
+## Pipelines
+
+Los **Pipelines** permiten orquestar flujos de trabajo compuestos por múltiples pasos.
+
+Características:
+
+- Ejecutan actividades de forma secuencial o paralela.
+- Automatizan procesos de movimiento y transformación de datos.
+- Permiten integrar diferentes servicios dentro de un único flujo.
+
+Un pipeline está formado por una o varias **Activities** que trabajan sobre un conjunto de datos de entrada (*Input Dataset*) hasta generar un conjunto de datos de salida (*Output Dataset*).
+
+Los pipelines utilizan **Linked Services** para conectarse con:
+
+- Orígenes de datos.
+- Destinos.
+- Bases de datos.
+- APIs.
+- Otros servicios externos.
+
+Gracias a ellos es posible:
+
+- cargar datos;
+- ejecutar procedimientos almacenados;
+- lanzar notebooks;
+- aplicar lógica personalizada;
+- almacenar los resultados en un **Fabric Lakehouse**, **Fabric Warehouse** u otros destinos compatibles.
+
+Algunas actividades incorporadas no requieren configurar un **Linked Service**.
+
+---
+
+## Dataflows Gen2
+
+**Dataflows Gen2** proporciona una experiencia visual de bajo código (**Low-Code**) basada en **Power Query**.
+
+Permite crear transformaciones reutilizables sin necesidad de programar.
+
+Es especialmente útil para:
+
+- limpieza de datos;
+- transformación;
+- enriquecimiento;
+- preparación de datos para análisis.
+
+---
+
+# OneLake Shortcuts
+
+Un **Shortcut** es una referencia directa a datos almacenados fuera de Microsoft Fabric.
+
+Los datos permanecen en su ubicación original, pero aparecen como si estuvieran almacenados dentro del Lakehouse.
+
+Los Shortcuts pueden apuntar a:
+
+- Azure Data Lake Storage Gen2
+- Amazon S3
+- Google Cloud Storage
+- Otro OneLake
+
+## Ventajas
+
+- No se copian los datos.
+- No existe duplicación.
+- No es necesario crear pipelines.
+- Se reducen costes de almacenamiento.
+- Facilita el cumplimiento de políticas de gobierno y cumplimiento normativo.
+
+---
+
+# Mirroring
+
+**Fabric Mirroring** replica automáticamente bases de datos externas hacia OneLake prácticamente en tiempo real.
+
+Entre las fuentes compatibles se encuentran:
+
+- Azure SQL Database
+- Snowflake
+- Azure Cosmos DB
+- Otros orígenes compatibles
+
+El proceso es muy sencillo:
+
+1. Se configura una única vez la conexión con el origen.
+2. Fabric detecta automáticamente los cambios.
+3. Replica la información continuamente.
+4. Los datos se almacenan en formato **Delta Lake**.
+
+Una vez replicados, pueden consultarse inmediatamente mediante el **SQL Analytics Endpoint** del Lakehouse.
+
+---
+
+# Eventstream
+
+**Fabric Eventstream** permite la ingesta de datos en tiempo real (*Streaming*).
+
+Puede conectarse a fuentes como:
+
+- Azure Event Hubs
+- Apache Kafka
+- Azure IoT Hub
+- Endpoints personalizados
+
+Además de recibir eventos, Eventstream puede:
+
+- enrutar datos;
+- filtrarlos;
+- transformarlos.
+
+Los datos pueden almacenarse en:
+
+- Fabric Lakehouse
+- Base de datos KQL
+- Destinos de Real-Time Intelligence
+
+Esto permite realizar análisis prácticamente en tiempo real.
+
+---
+
+# Fabric Notebooks
+
+Los **Fabric Notebooks**, basados en **Apache Spark**, representan la opción orientada al desarrollo mediante código.
+
+Son especialmente útiles cuando:
+
+- no existe un conector nativo;
+- se necesitan transformaciones complejas;
+- es necesario integrar APIs externas.
+
+Los lenguajes soportados incluyen:
+
+- PySpark
+- Python
+- Scala
+- R
+- SQL
+
+Los notebooks pueden leer datos desde:
+
+- APIs REST
+- Bases de datos
+- Archivos
+- Cualquier origen accesible
+
+Posteriormente pueden escribir los resultados directamente en:
+
+- tablas Delta del Lakehouse;
+- Fabric Warehouse.
+
+Los notebooks pueden ejecutarse:
+
+- de forma interactiva;
+- programados dentro de un Pipeline.
+
+---
+
+# Azure Data Factory
+
+**Azure Data Factory (ADF)** es el servicio independiente de Azure para construir pipelines de integración de datos fuera de Microsoft Fabric.
+
+Se utiliza cuando el destino es, por ejemplo:
+
+- Azure SQL Database;
+- otros servicios de Azure;
+- sistemas externos;
+- entornos híbridos con infraestructura local (*On-Premises*).
+
+Su funcionamiento es prácticamente idéntico al de Fabric Data Factory:
+
+- utiliza Pipelines;
+- emplea Linked Services;
+- permite reutilizar los mismos conocimientos.
+
+---
+
+# Azure Databricks
+
+Azure Databricks ofrece varios métodos para realizar procesos de ingesta de datos.
+
+Los más importantes son:
+
+- Lakeflow Declarative Pipelines.
+- Databricks Notebooks.
+
+---
+
+# Lakeflow Declarative Pipelines
+
+**Lakeflow Spark Declarative Pipelines** proporciona un marco declarativo para construir pipelines fiables sobre **Delta Lake**.
+
+En lugar de indicar cómo realizar cada paso del proceso, el desarrollador únicamente define el estado final deseado.
+
+Databricks se encarga automáticamente de:
+
+- ordenar la ejecución;
+- administrar dependencias;
+- realizar procesamiento incremental;
+- optimizar el pipeline.
+
+Es el enfoque recomendado para pipelines de producción que deben ejecutarse continuamente.
+
+---
+
+# Databricks Notebooks
+
+Los **Databricks Notebooks** admiten:
+
+- PySpark
+- Python
+- Scala
+- SQL
+- R
+
+Son ideales para:
+
+- cargas puntuales;
+- pruebas;
+- análisis exploratorio;
+- desarrollo personalizado.
+
+Permiten leer información desde:
+
+- APIs REST;
+- conexiones JDBC;
+- almacenamiento en la nube;
+- fuentes de streaming.
+
+Posteriormente escriben los datos en tablas **Delta Lake**.
+
+Los notebooks también pueden automatizarse:
+
+- programándolos como **Jobs**;
+- incorporándolos dentro de un **Lakeflow Pipeline**.
+# Explore Analytical Data Stores
+
+**Estado:** Completed  
+**XP:** 100 XP  
+**Duración:** 8 minutos
+
+---
+
+# Almacenes de datos analíticos (Analytical Data Stores)
+
+Existen dos tipos principales de almacenamiento para soluciones analíticas a gran escala:
+
+- **Data Warehouse**
+- **Data Lake**
+
+Además, actualmente es muy común utilizar una arquitectura híbrida conocida como **Data Lakehouse**, que combina las ventajas de ambos enfoques.
+
+---
+
+# Data Warehouse
+
+Un **Data Warehouse** es una base de datos relacional diseñada específicamente para análisis de datos y Business Intelligence (BI), no para procesamiento de transacciones.
+
+Los datos procedentes de sistemas operacionales se transforman y organizan en un esquema optimizado para consultas analíticas.
+
+---
+
+## Esquema Estrella (Star Schema)
+
+El modelo más habitual es el **Star Schema**.
+
+Está compuesto por:
+
+- Una **Tabla de Hechos (Fact Table)**.
+- Varias **Tablas de Dimensiones (Dimension Tables)**.
+
+### Fact Table
+
+Contiene los datos numéricos o métricas del negocio.
+
+Ejemplos:
+
+- ventas;
+- cantidad;
+- importe;
+- descuentos;
+- beneficios.
+
+---
+
+### Dimension Tables
+
+Describen las entidades sobre las que se analizan los datos.
+
+Ejemplos:
+
+- Cliente
+- Producto
+- Tienda
+- Tiempo
+
+Gracias a estas dimensiones es posible responder preguntas como:
+
+> ¿Cuáles fueron las ventas mensuales por producto en cada tienda?
+
+---
+
+## Esquema Copo de Nieve (Snowflake Schema)
+
+El **Snowflake Schema** es una extensión del Star Schema.
+
+Las tablas de dimensiones se normalizan añadiendo nuevas tablas relacionadas.
+
+Ejemplo:
+
+```text
+Producto
+    ↓
+Categoría
+    ↓
+Subcategoría
+```
+
+Este diseño reduce redundancia, aunque hace las consultas algo más complejas.
+
+---
+
+## ¿Cuándo utilizar un Data Warehouse?
+
+Es la mejor opción cuando:
+
+- los datos son estructurados;
+- se utilizan bases de datos relacionales;
+- predominan las consultas SQL;
+- se requiere alto rendimiento para Business Intelligence.
+
+---
+
+# Data Lake
+
+Un **Data Lake** es un sistema de almacenamiento basado en archivos.
+
+Normalmente utiliza sistemas distribuidos capaces de almacenar enormes volúmenes de información.
+
+El procesamiento suele realizarse mediante motores distribuidos como **Apache Spark**.
+
+---
+
+## Schema-on-Read
+
+Los Data Lakes utilizan el enfoque **Schema-on-Read**.
+
+Esto significa que:
+
+- los datos se almacenan sin imponer una estructura;
+- el esquema se define únicamente cuando se leen los datos.
+
+```text
+Guardar → Sin esquema
+
+Leer → Aplicar esquema
+```
+
+Esto proporciona una enorme flexibilidad para trabajar con distintos formatos.
+
+---
+
+## Tipos de datos soportados
+
+Un Data Lake puede almacenar:
+
+- Datos estructurados.
+- Datos semiestructurados.
+- Datos no estructurados.
+
+Ejemplos:
+
+- CSV
+- JSON
+- Parquet
+- XML
+- Imágenes
+- Audio
+- Vídeo
+- Logs
+
+---
+
+## ¿Cuándo utilizar un Data Lake?
+
+Es recomendable cuando:
+
+- existen múltiples formatos de datos;
+- los datos llegan continuamente;
+- no se desea imponer un esquema durante la carga;
+- se realizan procesos de Big Data y Machine Learning.
+
+---
+
+# Data Lakehouse
+
+Un **Data Lakehouse** combina las ventajas de un Data Warehouse y un Data Lake.
+
+Los datos se almacenan como archivos dentro del Data Lake, pero se exponen como tablas SQL que pueden consultarse fácilmente.
+
+Esta arquitectura permite:
+
+- almacenamiento económico;
+- procesamiento distribuido;
+- consultas SQL;
+- transacciones;
+- control de esquemas.
+
+---
+
+## Delta Lake
+
+La tecnología que hace posible el modelo Lakehouse es **Delta Lake**.
+
+Delta Lake añade funcionalidades propias de las bases de datos relacionales sobre archivos **Parquet**.
+
+Entre ellas:
+
+- Transacciones ACID.
+- Control de esquemas.
+- Versionado de datos.
+- Compatibilidad con cargas Batch y Streaming.
+- Consultas mediante SQL.
+
+Tanto **Microsoft Fabric** como **Azure Databricks** utilizan Delta Lake como formato estándar.
+
+---
+
+# OneLake en Microsoft Fabric
+
+En Microsoft Fabric todos los datos del Lakehouse se almacenan en **OneLake**, un único Data Lake compartido por toda la organización.
+
+Cuando se crea un:
+
+- **Fabric Lakehouse**
+- **Fabric Warehouse**
+
+los datos permanecen almacenados en OneLake.
+
+Esto proporciona una arquitectura unificada de almacenamiento.
+
+---
+
+## SQL Analytics Endpoint
+
+Cada **Fabric Lakehouse** crea automáticamente un **SQL Analytics Endpoint**.
+
+Este endpoint permite consultar mediante SQL los datos almacenados como archivos Delta sin necesidad de moverlos a otra base de datos.
+
+---
+
+# Servicios de Azure para almacenamiento analítico
+
+Azure ofrece varios servicios para implementar soluciones analíticas.
+
+Los principales son:
+
+- Microsoft Fabric
+- Azure Databricks
+
+---
+
+# Microsoft Fabric
+
+Microsoft Fabric es una plataforma SaaS unificada construida sobre **OneLake**.
+
+Ofrece dos experiencias principales de almacenamiento analítico.
+
+---
+
+## Fabric Lakehouse
+
+El **Fabric Lakehouse**:
+
+- almacena datos en formato Delta Lake;
+- utiliza OneLake como almacenamiento;
+- soporta Apache Spark;
+- admite notebooks;
+- expone un SQL Analytics Endpoint.
+
+Es la mejor opción cuando:
+
+- existen datos estructurados y semiestructurados;
+- se realizan proyectos de Ciencia de Datos;
+- se utilizan modelos de Machine Learning.
+
+---
+
+## Fabric Warehouse
+
+El **Fabric Warehouse** es un Data Warehouse completamente administrado.
+
+Características:
+
+- compatible con SQL Server;
+- optimizado para consultas SQL;
+- fuerte control del esquema;
+- alta concurrencia para muchos usuarios simultáneos.
+
+Es ideal cuando:
+
+- los datos son altamente estructurados;
+- los analistas trabajan principalmente con SQL;
+- se desarrollan soluciones clásicas de Business Intelligence.
+
+---
+
+## Otros servicios incluidos en Fabric
+
+Microsoft Fabric también incorpora:
+
+### Fabric Data Factory
+
+Para construir pipelines de:
+
+- ingesta;
+- transformación;
+- movimiento de datos.
+
+---
+
+### Real-Time Intelligence
+
+Especializado en análisis de:
+
+- eventos;
+- telemetría;
+- registros (logs).
+
+---
+
+### Fabric Mirroring
+
+Replica automáticamente información desde sistemas operacionales como:
+
+- Azure Cosmos DB
+- Azure SQL Database
+- Snowflake
+
+directamente hacia OneLake sin necesidad de desarrollar pipelines personalizados.
+
+---
+
+# Azure Databricks
+
+Azure Databricks es una plataforma basada en **Apache Spark** orientada a:
+
+- Ingeniería de Datos.
+- Ciencia de Datos.
+- Machine Learning.
+- SQL Analytics.
+
+Utiliza **Delta Lake** como formato de almacenamiento nativo.
+
+Cada tabla ofrece:
+
+- transacciones;
+- control del esquema;
+- versionado de datos.
+
+---
+
+## Databricks SQL Warehouse
+
+Para escenarios de Business Intelligence, Azure Databricks dispone de **Databricks SQL Warehouse**.
+
+Es un endpoint SQL optimizado para:
+
+- herramientas BI;
+- consultas concurrentes;
+- análisis de alto rendimiento.
+
+---
+
+## ¿Cuándo elegir Azure Databricks?
+
+Es especialmente recomendable cuando:
+
+- se trabaja principalmente mediante código;
+- se utilizan notebooks Spark;
+- existen cargas masivas de datos;
+- la organización ya utiliza Databricks;
+- se requieren implementaciones multicloud.
+
+---
+
+# Inteligencia Artificial integrada
+
+Tanto **Microsoft Fabric** como **Azure Databricks** incorporan asistentes basados en IA capaces de:
+
+- generar consultas SQL;
+- escribir código para notebooks;
+- acelerar el desarrollo de soluciones analíticas.
+
+---
+
+# Nota
+
+Aunque estos servicios actúan como **almacenes analíticos**, en muchos casos los datos realmente permanecen almacenados en un **Data Lake**.
+
+El servicio se encarga de:
+
+- procesar los datos;
+- aplicar el esquema correspondiente;
+- ejecutar las consultas.
+
+En arquitecturas empresariales es habitual combinar ambas plataformas.
+
+Por ejemplo:
+
+1. Un proceso **ELT** copia los datos al Data Lake.
+2. Un notebook de **Azure Databricks** realiza el procesamiento masivo mediante Apache Spark.
+3. Los resultados finales se cargan en un **Microsoft Fabric Warehouse** para ser consumidos por herramientas de Business Intelligence.
+# Exercise: Explore Data Analytics in Microsoft Fabric
+
+**Estado:** Completed  
+**XP:** 100 XP  
+**Duración:** 30 minutos
+
+---
+
+# Ejercicio: Explorar el análisis de datos en Microsoft Fabric
+
+En este ejercicio crearás un **Microsoft Fabric Lakehouse** y lo utilizarás para cargar (**ingestar**) y analizar datos.
+
+El objetivo del laboratorio es familiarizarte con algunos de los componentes fundamentales de una solución moderna de análisis de datos a gran escala.
+
+> **Nota:** Este ejercicio es una introducción a Microsoft Fabric. No pretende ser una guía completa sobre análisis avanzado de datos, sino una práctica para conocer los conceptos y herramientas principales de la plataforma.
+
+---
+
+# Objetivos del ejercicio
+
+Durante la práctica aprenderás a:
+
+- Crear un **Microsoft Fabric Lakehouse**.
+- Ingerir datos en **OneLake**.
+- Explorar los datos almacenados.
+- Ejecutar consultas sobre el Lakehouse.
+- Comprender el flujo básico de una solución de análisis de datos en Microsoft Fabric.
+# Knowledge Check
+
+**XP:** 200 XP  
+**Duración:** 3 minutos
+
+---
+
+# Respuestas
+
+## 1. ¿Qué término describe una solución analítica que combina las funcionalidades de un Data Lake y un Data Warehouse relacional?
+
+✅ **Data Lakehouse**
+
+**Explicación:**  
+Un **Data Lakehouse** combina la flexibilidad de un **Data Lake** con las capacidades analíticas y transaccionales de un **Data Warehouse**.
+
+---
+
+## 2. ¿Qué solución SaaS de análisis permite crear pipelines para la ingesta y procesamiento de datos?
+
+✅ **Microsoft Fabric**
+
+**Explicación:**  
+**Microsoft Fabric** incluye **Fabric Data Factory**, que permite crear **pipelines** para la ingesta, transformación y procesamiento de datos dentro de la plataforma.
+
+---
+
+## 3. ¿Qué motor de procesamiento distribuido de código abierto incluye Microsoft Fabric?
+
+✅ **Apache Spark**
+
+**Explicación:**  
+Microsoft Fabric incorpora **Apache Spark** para realizar procesamiento distribuido de grandes volúmenes de datos, ejecutar notebooks y desarrollar cargas de trabajo de ingeniería de datos y ciencia de datos.
+# Summary
+
+**Estado:** Completed  
+**XP:** 100 XP  
+**Duración:** 1 minuto
+
+---
+
+# Resumen
+
+El **Data Warehousing a gran escala** es una carga de trabajo compleja que puede involucrar múltiples tecnologías y servicios.
+
+En este módulo se presentó una visión general de los componentes principales de una solución moderna de análisis de datos y de los servicios de **Microsoft Azure** que permiten implementarla.
+
+---
+
+# Lo que aprendiste
+
+Al finalizar este módulo deberías ser capaz de:
+
+- Identificar los componentes principales de una solución de **Data Warehousing** a gran escala.
+- Describir las características fundamentales de los **pipelines de ingesta de datos**.
+- Identificar los distintos tipos de **almacenes de datos analíticos** y los servicios de Azure asociados.
+- Aprovisionar un entorno de **Microsoft Fabric** para ingerir, procesar y consultar datos.
+
+---
+
+# Conceptos clave del módulo
+
+## Arquitectura de análisis de datos
+
+Una solución moderna de análisis suele estar formada por:
+
+1. Ingesta de datos.
+2. Procesamiento de datos.
+3. Almacenamiento analítico.
+4. Modelado semántico.
+5. Visualización de datos.
+6. Analítica asistida por Inteligencia Artificial.
+
+---
+
+## Plataformas principales
+
+Se estudiaron dos plataformas de análisis de datos de Azure:
+
+### Microsoft Fabric
+
+Plataforma SaaS unificada que integra:
+
+- OneLake
+- Lakehouse
+- Warehouse
+- Data Factory
+- Power BI
+- Apache Spark
+- Real-Time Intelligence
+
+---
+
+### Azure Databricks
+
+Plataforma basada en **Apache Spark** especializada en:
+
+- Ingeniería de datos.
+- Ciencia de datos.
+- Machine Learning.
+- SQL Analytics.
+
+---
+
+## Almacenamientos analíticos
+
+Se revisaron tres enfoques principales:
+
+- **Data Warehouse**
+- **Data Lake**
+- **Data Lakehouse**
+
+El modelo **Lakehouse**, basado en **Delta Lake**, combina la flexibilidad del Data Lake con las capacidades SQL y transaccionales del Data Warehouse.
+
+---
+
+## Ingesta de datos
+
+Las principales herramientas estudiadas fueron:
+
+- Fabric Data Factory
+- Pipelines
+- Dataflows Gen2
+- OneLake Shortcuts
+- Mirroring
+- Eventstream
+- Fabric Notebooks
+- Azure Data Factory
+- Lakeflow Declarative Pipelines
+- Databricks Notebooks
+
+---
+
+## Inteligencia Artificial
+
+Tanto **Microsoft Fabric** como **Azure Databricks** incorporan asistentes de IA capaces de:
+
+- generar consultas SQL;
+- escribir código para notebooks;
+- analizar datos mediante lenguaje natural.
+
+---
+
+# Próximos pasos
+
+Ahora que conoces los fundamentos del **Data Warehousing** a gran escala, puedes continuar profundizando en las soluciones de datos de Azure mediante la certificación:
+
+- **Microsoft Certified: Azure Data Fundamentals (DP-900)**
+
+Esta certificación constituye el punto de partida para especializarse en tecnologías de datos dentro del ecosistema de Microsoft Azure.
+
+---
+
+# Comenzar con Azure
+
+Si deseas realizar prácticas por tu cuenta, puedes crear una cuenta de **Microsoft Azure**, eligiendo entre:
+
+- **Pago por uso (Pay-As-You-Go)**.
+- **Cuenta gratuita de Azure**, con acceso a servicios gratuitos y un período de prueba de hasta **30 días**.
+
+
